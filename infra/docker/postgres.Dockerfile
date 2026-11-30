@@ -1,6 +1,6 @@
 # Postgres with the DAX role setup and point-in-time recovery (pgBackRest to R2) baked in,
 # so the server needs no repo files. The initdb scripts run once, on a new data volume.
-FROM postgres:18
+FROM postgres:19
 RUN apt-get update \
  && apt-get install -y --no-install-recommends pgbackrest jq curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
