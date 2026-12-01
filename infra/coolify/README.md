@@ -42,7 +42,7 @@ Coolify lists every `${VAR:?…}` in the compose file as a required variable.
 
 | Variable                       | Notes                                                                                                                                 |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `IMAGE_REGISTRY`               | e.g. `ghcr.io/<github-org>`                                                                                                           |
+| `IMAGE_REGISTRY`               | `ghcr.io/<github-org>` in lowercase, e.g. `ghcr.io/dax-engineering`                                                                   |
 | `IMAGE_TAG`                    | `staging` or `production` (CI moves these tags; every image also has an immutable SHA tag for rollback)                               |
 | `POSTGRES_SUPERUSER_PASSWORD`  | Only used by Postgres itself. Long random value                                                                                       |
 | `DAX_MIGRATOR_PASSWORD`        | Migration role                                                                                                                        |

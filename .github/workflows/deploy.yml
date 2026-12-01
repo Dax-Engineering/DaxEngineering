@@ -69,6 +69,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lowercase the registry owner
+        run: echo "REGISTRY_OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -77,8 +79,8 @@ jobs:
           build-args: APP=${{ matrix.app }}
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/${{ matrix.name }}:${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/${{ matrix.name }}:${{ github.event.inputs.environment || 'staging' }}
+            ghcr.io/${{ env.REGISTRY_OWNER }}/${{ matrix.name }}:${{ github.sha }}
+            ghcr.io/${{ env.REGISTRY_OWNER }}/${{ matrix.name }}:${{ github.event.inputs.environment || 'staging' }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
