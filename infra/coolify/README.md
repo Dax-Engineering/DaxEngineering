@@ -129,8 +129,11 @@ On staging, list both middlewares: `...middlewares=dax-staging-allow,dax-ratelim
 
    Add required reviewers to `production` so a production deploy needs a second person.
 
-Pushing to `main` builds the images, tags them `staging` and deploys staging. Run the **Deploy**
-workflow by hand and pick `production` to release.
+Pushing to `main` builds the images, tags them `staging` and deploys staging. To release, run the
+**Deploy** workflow by hand and pick `production`. It builds nothing: once approved, it retags the
+images staging is running as `production` and deploys them, so production runs exactly what was
+tested. To release a different commit, give its full SHA in the `sha` field; its images must
+already exist, which they do for every commit pushed to `main`.
 
 GitHub's runners call the dashboard's API, so the dashboard domain can't sit behind an IP
 allowlist. It is protected by the token, the admin account's 2FA and HTTPS. Putting Cloudflare

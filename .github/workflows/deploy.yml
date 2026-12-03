@@ -10,6 +10,10 @@ on:
         type: choice
         options: [staging, production]
         default: staging
+      sha:
+        description: Production only. Full commit SHA to release; empty releases what staging runs now
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -20,7 +24,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Production never rebuilds: it retags images staging already ran (see the deploy job).
   images:
+    if: github.event_name == 'push' || inputs.environment == 'staging'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -78,17 +84,46 @@ jobs:
           target: ${{ matrix.target }}
           build-args: APP=${{ matrix.app }}
           push: true
+          labels: org.opencontainers.image.revision=${{ github.sha }}
           tags: |
             ghcr.io/${{ env.REGISTRY_OWNER }}/${{ matrix.name }}:${{ github.sha }}
-            ghcr.io/${{ env.REGISTRY_OWNER }}/${{ matrix.name }}:${{ github.event.inputs.environment || 'staging' }}
+            ghcr.io/${{ env.REGISTRY_OWNER }}/${{ matrix.name }}:staging
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
   deploy:
     needs: images
+    if: ${{ !cancelled() && needs.images.result != 'failure' }}
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.environment || 'staging' }}
     steps:
+      - if: inputs.environment == 'production'
+        uses: docker/setup-buildx-action@v3
+      - if: inputs.environment == 'production'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Runs after the production approval, so the production tag only moves once approved.
+      - name: Promote the tested images to production
+        if: inputs.environment == 'production'
+        env:
+          RELEASE_SHA: ${{ inputs.sha }}
+        run: |
+          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
+          sha="$RELEASE_SHA"
+          if [ -z "$sha" ]; then
+            sha=$(docker buildx imagetools inspect "$repo/dax-api:staging" --format '{{json .Image}}' |
+              jq -r 'if has("config") then . else .["linux/amd64"] end
+                     | .config.Labels["org.opencontainers.image.revision"] // empty')
+            test -n "$sha" || { echo "The staging images have no commit label; run again with the commit SHA"; exit 1; }
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "sha must be a full 40-character commit SHA, got '$sha'"; exit 1; }
+          echo "Releasing $sha to production"
+          for name in dax-postgres dax-migrate dax-api dax-web dax-admin dax-backup; do
+            docker buildx imagetools create --tag "$repo/$name:production" "$repo/$name:$sha"
+          done
       - name: Trigger Coolify deployment
         env:
           COOLIFY_URL: ${{ vars.COOLIFY_URL }}
