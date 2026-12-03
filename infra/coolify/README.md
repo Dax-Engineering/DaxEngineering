@@ -118,9 +118,11 @@ On staging, list both middlewares: `...middlewares=dax-staging-allow,dax-ratelim
 
 ## 5. Deploys from GitHub
 
-1. In Coolify, **Keys & Tokens → API tokens**: create a token with the deploy permission.
-2. Copy each environment's resource UUID (in the resource's URL or its webhook settings).
-3. In GitHub, **Settings → Environments**, create `staging` and `production`, each with:
+1. In Coolify, **Settings → Advanced**: set **API access** to Enabled.
+2. **Keys & Tokens → API Tokens → New token**: tick only **deploy** (clear the default **read**).
+3. Copy each environment's resource UUID from the resource's **Webhooks → Deploy Webhook (auth
+   required)** URL (`...?uuid=<resource-uuid>`).
+4. In GitHub, **Settings → Environments**, create `staging` and `production`, each with:
    - variable `COOLIFY_URL`: the dashboard address, e.g. `https://coolify.<domain>`
    - secret `COOLIFY_TOKEN`: the API token
    - secret `COOLIFY_RESOURCE_UUID`: that environment's resource UUID
