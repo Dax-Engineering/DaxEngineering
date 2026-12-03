@@ -11,7 +11,10 @@
 // off inside this one transaction, as the table owner, and back on before it
 // commits.
 import { PrismaService } from '@dax/platform-db';
-import { assertLocalDatabase } from './seed-guard';
+import {
+  assertLocalDatabase,
+  SCRIPT_TRANSACTION_TIMEOUT_MS,
+} from './seed-guard';
 import { SEED_USER_IDS } from './stores-seed-data';
 import { SAMPLE_EMAIL_DOMAIN, SAMPLE_ROLE_KEY } from './stores-seed-users';
 
@@ -30,7 +33,11 @@ async function main() {
     );
   assertLocalDatabase(url);
 
-  const prisma = new PrismaService({ url, applicationName: 'dax-reset' });
+  const prisma = new PrismaService({
+    url,
+    applicationName: 'dax-reset',
+    transactionTimeoutMs: SCRIPT_TRANSACTION_TIMEOUT_MS,
+  });
   try {
     const tables = await prisma.$queryRaw<{ name: string }[]>`
       SELECT schemaname || '.' || tablename AS name FROM pg_tables

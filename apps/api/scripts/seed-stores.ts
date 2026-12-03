@@ -37,7 +37,10 @@ import { CountsService } from '../../../libs/inventory/server/src/lib/counts/cou
 import { makeExistingSerials } from '../../../libs/inventory/server/src/lib/receiving/serials';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { rebuildStockAge } from '../../../libs/inventory/server/src/lib/stock/stock-age';
-import { assertLocalDatabase } from './seed-guard';
+import {
+  assertLocalDatabase,
+  SCRIPT_TRANSACTION_TIMEOUT_MS,
+} from './seed-guard';
 import { seedDocuments } from './stores-seed-documents';
 import {
   BIN_LAYOUT,
@@ -116,7 +119,11 @@ async function main() {
     );
   assertLocalDatabase(url);
 
-  const prisma = new PrismaService({ url, applicationName: 'dax-seed' });
+  const prisma = new PrismaService({
+    url,
+    applicationName: 'dax-seed',
+    transactionTimeoutMs: SCRIPT_TRANSACTION_TIMEOUT_MS,
+  });
   try {
     const already = await prisma.user.count({
       where: { id: SEED_USERS.keeper.id },

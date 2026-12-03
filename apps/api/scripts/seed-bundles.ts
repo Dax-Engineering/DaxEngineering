@@ -24,7 +24,10 @@ import { PARTIES_ENTITIES } from '@dax/parties-server';
 import { AodsService } from '../../../libs/inventory/server/src/lib/issuing/aods.service';
 import { MrnsService } from '../../../libs/inventory/server/src/lib/issuing/mrns.service';
 /* eslint-enable @nx/enforce-module-boundaries */
-import { assertLocalDatabase } from './seed-guard';
+import {
+  assertLocalDatabase,
+  SCRIPT_TRANSACTION_TIMEOUT_MS,
+} from './seed-guard';
 import { SEED_KIT, seedBundles } from './stores-seed-bundles';
 import { SEED_USERS } from './stores-seed-data';
 
@@ -74,7 +77,11 @@ async function main() {
   const url = process.env['DATABASE_URL'];
   if (!url) throw new Error('DATABASE_URL is not set.');
   assertLocalDatabase(url);
-  const prisma = new PrismaService({ url, applicationName: 'dax-seed' });
+  const prisma = new PrismaService({
+    url,
+    applicationName: 'dax-seed',
+    transactionTimeoutMs: SCRIPT_TRANSACTION_TIMEOUT_MS,
+  });
   try {
     const seeded = await prisma.user.count({
       where: { id: SEED_USERS.keeper.id },

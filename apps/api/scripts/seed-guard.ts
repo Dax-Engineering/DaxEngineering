@@ -1,3 +1,6 @@
+/** Seeding through an SSH tunnel adds a round trip to every query, so scripts allow a minute. */
+export const SCRIPT_TRANSACTION_TIMEOUT_MS = 60_000;
+
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
 /** The seed scripts are for a developer's own database only. */

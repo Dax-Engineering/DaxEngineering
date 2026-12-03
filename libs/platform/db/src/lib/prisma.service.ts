@@ -13,6 +13,8 @@ export interface DatabaseOptions {
   url: string;
   applicationName: string;
   poolMax?: number;
+  /** Interactive transaction limit; Prisma's 5s default unless set. */
+  transactionTimeoutMs?: number;
 }
 
 export const DATABASE_OPTIONS = Symbol.for('dax.platform-db.options');
@@ -26,6 +28,12 @@ export class PrismaService extends PrismaClient implements OnModuleDestroy {
         application_name: options.applicationName,
         max: options.poolMax ?? 10,
         options: '-c TimeZone=UTC',
+      }),
+      ...(options.transactionTimeoutMs && {
+        transactionOptions: {
+          timeout: options.transactionTimeoutMs,
+          maxWait: options.transactionTimeoutMs,
+        },
       }),
     });
   }
