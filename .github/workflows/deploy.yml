@@ -98,5 +98,5 @@ jobs:
           for name in COOLIFY_URL COOLIFY_TOKEN COOLIFY_RESOURCE_UUID; do
             test -n "${!name}" || { echo "$name is not set for this environment"; exit 1; }
           done
-          curl -fsS -H "Authorization: Bearer $COOLIFY_TOKEN" \
+          curl -fsS -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
             "${COOLIFY_URL%/}/api/v1/deploy?uuid=${COOLIFY_RESOURCE_UUID}&force=false"
