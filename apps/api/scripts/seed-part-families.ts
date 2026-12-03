@@ -19,7 +19,10 @@ import {
 import { PARTIES_ENTITIES } from '@dax/parties-server';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { CountsService } from '../../../libs/inventory/server/src/lib/counts/counts.service';
-import { assertLocalDatabase } from './seed-guard';
+import {
+  assertLocalDatabase,
+  SCRIPT_TRANSACTION_TIMEOUT_MS,
+} from './seed-guard';
 import { ITEMS, SEED_USERS } from './stores-seed-data';
 
 const ENTITIES: EntityDef[] = [...INVENTORY_ENTITIES, ...PARTIES_ENTITIES];
@@ -70,7 +73,11 @@ async function main() {
   const url = process.env['DATABASE_URL'];
   if (!url) throw new Error('DATABASE_URL is not set.');
   assertLocalDatabase(url);
-  const prisma = new PrismaService({ url, applicationName: 'dax-seed' });
+  const prisma = new PrismaService({
+    url,
+    applicationName: 'dax-seed',
+    transactionTimeoutMs: SCRIPT_TRANSACTION_TIMEOUT_MS,
+  });
   try {
     const seeded = await prisma.user.count({
       where: { id: SEED_USERS.keeper.id },
