@@ -73,6 +73,29 @@
             "buildTarget": "api:build:production"
           }
         }
+      },
+      "dev": {
+        "continuous": true,
+        "executor": "@nx/js:node",
+        "defaultConfiguration": "development",
+        "dependsOn": [
+          "build"
+        ],
+        "readyWhen": {
+          "signal": true
+        },
+        "options": {
+          "buildTarget": "api:build",
+          "runBuildTargetDependencies": false
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "api:build:development"
+          },
+          "production": {
+            "buildTarget": "api:build:production"
+          }
+        }
       }
     },
     "tags": [
@@ -81,16 +104,27 @@
     ]
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1164.0",
+    "@aws-sdk/s3-request-presigner": "3.1164.0",
     "@dax/contracts": "workspace:*",
     "@dax/inventory-contract": "workspace:*",
+    "@dax/inventory-server": "workspace:*",
     "@dax/parties-contract": "workspace:*",
+    "@dax/parties-server": "workspace:*",
+    "@dax/platform-contract": "workspace:*",
     "@dax/platform-core": "workspace:*",
     "@dax/platform-db": "workspace:*",
+    "@dax/util": "workspace:*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "@sentry/nestjs": "11.9.0",
+    "better-auth": "1.7.18",
+    "express": "5.3.0",
     "helmet": "^8.3.0",
+    "nestjs-cls": "7.0.2",
     "nestjs-pino": "^5.3.1",
+    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.0",
     "tslib": "^2.3.0",

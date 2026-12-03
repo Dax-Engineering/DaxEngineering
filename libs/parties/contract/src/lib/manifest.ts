@@ -8,13 +8,37 @@ export const partiesManifest = defineModule({
   features: {
     customer: {
       name: 'Customers',
-      actions: { view: {}, create: {}, edit: {}, archive: {} },
+      actions: {
+        view: {},
+        create: {},
+        edit: {},
+        archive: {},
+        import: { label: 'Import from CSV' },
+        contact_details: {
+          label: 'See and edit contact details',
+          description: 'Contact person, phone, email, address and tax number.',
+        },
+      },
     },
     supplier: {
       name: 'Suppliers',
-      actions: { view: {}, create: {}, edit: {}, archive: {} },
+      actions: {
+        view: {},
+        create: {},
+        edit: {},
+        archive: {},
+        import: { label: 'Import from CSV' },
+        contact_details: {
+          label: 'See and edit contact details',
+          description: 'Contact person, phone, email, address and tax number.',
+        },
+      },
     },
   },
+  numberSeries: [
+    { docType: 'CUS', name: 'Customer code', yearly: false },
+    { docType: 'SUP', name: 'Supplier code', yearly: false },
+  ],
   menu: [
     {
       key: 'parties.customers',

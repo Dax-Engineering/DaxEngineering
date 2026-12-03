@@ -36,13 +36,25 @@
   ],
   "references": [
     {
+      "path": "../../libs/shared/util/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/platform/db/tsconfig.lib.json"
     },
     {
       "path": "../../libs/platform/core/tsconfig.lib.json"
     },
     {
+      "path": "../../libs/platform/contract/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/parties/server/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/parties/contract/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/inventory/server/tsconfig.lib.json"
     },
     {
       "path": "../../libs/inventory/contract/tsconfig.lib.json"

@@ -1,0 +1,9 @@
+# Fake tokens and URLs in test files that gitleaks' generic-api-key rule flags.
+# Format: <commit>:<file>:<rule>:<line>. Add a line only after checking the value is not a real secret.
+0b1b5ad2f94a53092a25b8f5c0a6fe29dd454ca6:libs/inventory/server/src/lib/labels.spec.ts:generic-api-key:13
+0b1b5ad2f94a53092a25b8f5c0a6fe29dd454ca6:libs/inventory/server/src/lib/labels.spec.ts:generic-api-key:22
+2a6e8ebbf9c649a34042eb035d88395930b928d4:libs/inventory/contract/src/lib/phone-scan.spec.ts:generic-api-key:5
+37cc6938c7405834632e06a49294a7752ec0aa2f:libs/inventory/server/src/lib/pure.spec.ts:generic-api-key:150
+37cc6938c7405834632e06a49294a7752ec0aa2f:libs/inventory/server/src/lib/pure.spec.ts:generic-api-key:155
+37cc6938c7405834632e06a49294a7752ec0aa2f:libs/inventory/server/src/lib/services.spec.ts:generic-api-key:209
+ec7b0235c0104b80411d9b3cb348f3a16135512a:libs/web-platform/data-access/src/server/files.spec.ts:generic-api-key:76

@@ -15,22 +15,74 @@ export const inventoryManifest = defineModule({
         edit: {},
         archive: {},
         print_label: { label: 'Print labels' },
+        import: { label: 'Import from CSV' },
+        supersede: {
+          label: 'Change supersession',
+          description:
+            'Marks a part number as superseded by another, which changes which stock MRNs reserve first.',
+        },
       },
+    },
+    serial: {
+      name: 'Serial numbers',
+      actions: {
+        print_label: {
+          label: 'Print serial labels',
+          description: 'Prints and reprints the Code 128 label of each unit.',
+        },
+      },
+    },
+    phone_scan: {
+      name: 'Scan with External Phone',
+      actions: {
+        use: {
+          label: 'Lend a phone as a scanner',
+          description:
+            'Pairs a phone with this PC so its camera scans into a list here.',
+        },
+      },
+    },
+    catalog: {
+      name: 'Brands and machine models',
+      actions: { view: {}, manage: {} },
+    },
+    bundle: {
+      name: 'Bundles',
+      description:
+        'Saved sets of parts that go out together on an MRN and AOD.',
+      actions: { view: {}, manage: { label: 'Manage bundles' } },
     },
     location: {
       name: 'Stores, zones and bins',
       actions: { view: {}, manage: {}, print_label: { label: 'Print labels' } },
     },
     stock: { name: 'Stock levels', actions: { view: {}, export: {} } },
-    arrival: {
-      name: 'Expected arrivals',
-      actions: { view: {}, create: {}, edit: {}, cancel: {} },
+    stock_age: {
+      name: 'Age analysis',
+      actions: {
+        settings: {
+          label: 'Change age bands',
+          description:
+            'Sets the day limits of the bands in the Age analysis report.',
+        },
+      },
+    },
+    low_stock: {
+      name: 'Low-stock alerts',
+      actions: {
+        email: {
+          label: 'Email low-stock alerts',
+          description:
+            'Department heads with this also get the weekly report and, when switched on, an email per part.',
+        },
+        settings: { label: 'Change low-stock email settings' },
+      },
     },
     grn: {
-      name: 'Goods received (GRN)',
+      name: 'GRNs (goods received notes)',
       actions: {
         view: {},
-        check: { label: 'Check delivery' },
+        check: { label: 'Check GRN' },
         post: { label: 'Post GRN' },
         putaway: { label: 'Put away' },
         reverse: { label: 'Reverse posted GRN' },
@@ -41,21 +93,33 @@ export const inventoryManifest = defineModule({
       actions: { view: {}, report: {}, close: {} },
     },
     mrn: {
-      name: 'Material requests (MRN)',
+      name: 'MRNs (material request notes)',
       actions: {
         view: { scopes: ['OWN', 'DEPARTMENT', 'ALL'] },
         create: {},
-        check: { label: 'Check bin and holds' },
+        check: { label: 'Check and reserve stock' },
+        allocate: { label: 'Assign new stock to waiting MRNs' },
         cancel: {},
         short_close: { label: 'Close with short lines' },
       },
     },
     aod: {
-      name: 'Dispatch (AOD)',
+      name: 'AODs (advice of dispatch)',
       actions: {
         view: { scopes: ['OWN', 'DEPARTMENT', 'ALL'] },
-        issue: { label: 'Pick and issue' },
+        issue: { label: 'Pick and issue AOD' },
         attach_signed: { label: 'Attach signed AOD' },
+        print: {
+          label: 'Print AODs',
+          description: 'Prints and reprints the DAX and customer copies.',
+        },
+        approve: {
+          label: 'Approve AODs',
+          description:
+            'Approves or rejects an AOD before Stores issues and prints it. Department: AODs for your own departments.',
+          scopes: ['DEPARTMENT', 'ALL'],
+          approval: true,
+        },
         cancel: {},
       },
     },
@@ -64,14 +128,17 @@ export const inventoryManifest = defineModule({
       actions: {
         view: { scopes: ['OWN', 'DEPARTMENT', 'ALL'] },
         create: {},
-        extend: {},
         release: {},
         convert: { label: 'Convert to MRN' },
       },
     },
     return_note: {
       name: 'Returns from jobs',
-      actions: { view: {}, create: {}, post: {} },
+      actions: {
+        view: {},
+        create: { label: 'Create and edit drafts' },
+        post: { label: 'Post return' },
+      },
     },
     count: {
       name: 'Stock counts',
@@ -81,11 +148,17 @@ export const inventoryManifest = defineModule({
         count: { label: 'Enter counts' },
         submit: {},
         approve: { label: 'Approve differences', approval: true },
+        cancel: {},
       },
     },
     warranty: {
       name: 'Warranty bin',
-      actions: { view: {}, tag: { label: 'Tag failed part' }, close: {} },
+      actions: {
+        view: {},
+        tag: { label: 'Tag failed part' },
+        send: { label: 'Send to supplier' },
+        close: {},
+      },
     },
     ledger: { name: 'Stock movements', actions: { view: {}, export: {} } },
   },
@@ -127,13 +200,6 @@ export const inventoryManifest = defineModule({
       icon: 'boxes',
     },
     {
-      key: 'inventory.items',
-      label: 'Items',
-      path: '/inventory/items',
-      permission: 'inventory.item.view',
-      icon: 'tag',
-    },
-    {
       key: 'inventory.locations',
       label: 'Bins',
       path: '/inventory/locations',
@@ -141,10 +207,24 @@ export const inventoryManifest = defineModule({
       icon: 'grid',
     },
     {
+      key: 'inventory.catalog',
+      label: 'Brands and models',
+      path: '/inventory/catalog',
+      permission: 'inventory.catalog.view',
+      icon: 'layers',
+    },
+    {
+      key: 'inventory.bundles',
+      label: 'Bundles',
+      path: '/inventory/bundles',
+      permission: 'inventory.bundle.view',
+      icon: 'box',
+    },
+    {
       key: 'inventory.receiving',
       label: 'Receiving',
       path: '/inventory/receiving',
-      permission: 'inventory.arrival.view',
+      permission: 'inventory.grn.view',
       icon: 'truck',
     },
     {
@@ -157,7 +237,7 @@ export const inventoryManifest = defineModule({
     {
       key: 'inventory.holds',
       label: 'Holds',
-      path: '/inventory/holds',
+      path: '/inventory/issuing/holds',
       permission: 'inventory.hold.view',
       icon: 'lock',
     },
@@ -173,7 +253,7 @@ export const inventoryManifest = defineModule({
       label: 'Counts',
       path: '/inventory/counts',
       permission: 'inventory.count.view',
-      icon: 'list-check',
+      icon: 'clipboard',
     },
     {
       key: 'inventory.warranty',
@@ -183,26 +263,27 @@ export const inventoryManifest = defineModule({
       icon: 'shield',
     },
     {
-      key: 'inventory.movements',
-      label: 'Movements',
-      path: '/inventory/movements',
-      permission: 'inventory.ledger.view',
-      icon: 'history',
+      key: 'inventory.reports',
+      label: 'Reports',
+      path: '/inventory/reports',
+      permission: 'inventory.stock.view',
+      icon: 'chart',
     },
   ],
   defaultGrants: {
-    stores_manager: { '*': 'ALL' },
+    stores_manager: { '*': 'ALL', 'aod.approve': null },
     stores_keeper: {
       'item.view': 'ALL',
       'item.create': 'ALL',
       'item.edit': 'ALL',
       'item.print_label': 'ALL',
+      'serial.print_label': 'ALL',
+      'phone_scan.use': 'ALL',
+      'catalog.view': 'ALL',
+      'bundle.view': 'ALL',
       'location.view': 'ALL',
       'location.print_label': 'ALL',
       'stock.view': 'ALL',
-      'arrival.view': 'ALL',
-      'arrival.create': 'ALL',
-      'arrival.edit': 'ALL',
       'grn.view': 'ALL',
       'grn.check': 'ALL',
       'grn.post': 'ALL',
@@ -215,9 +296,9 @@ export const inventoryManifest = defineModule({
       'aod.view': 'ALL',
       'aod.issue': 'ALL',
       'aod.attach_signed': 'ALL',
+      'aod.print': 'ALL',
       'hold.view': 'ALL',
       'hold.create': 'ALL',
-      'hold.extend': 'ALL',
       'hold.release': 'ALL',
       'hold.convert': 'ALL',
       'return_note.view': 'ALL',
@@ -228,10 +309,12 @@ export const inventoryManifest = defineModule({
       'count.submit': 'ALL',
       'warranty.view': 'ALL',
       'warranty.tag': 'ALL',
+      'warranty.send': 'ALL',
       'ledger.view': 'ALL',
     },
     stock_viewer: {
       'item.view': 'ALL',
+      'catalog.view': 'ALL',
       'location.view': 'ALL',
       'stock.view': 'ALL',
     },

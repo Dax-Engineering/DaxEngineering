@@ -14,3 +14,12 @@ allowBuilds:
   prisma: true
   '@prisma/engines': true
   '@nestjs/core': false
+
+# Security floors for transitive dependencies (pnpm audit). Drop once the parents ship them.
+overrides:
+  multer: ^2.5.0
+  effect: ^3.22.1
+  cross-spawn: ^7.1.0
+  websocket-driver: ^0.8.2
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
+  'http-proxy-middleware@<2.0.12': ^2.0.12

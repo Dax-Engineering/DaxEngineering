@@ -1,26 +1,38 @@
+import './instrument';
 import { NestFactory } from '@nestjs/core';
+import { getGlobalScope } from '@sentry/nestjs';
+import express from 'express';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
-import { AppModule } from './app/app.module';
+import { mountAuth } from '@dax/platform-core';
+import { AppModule, authOptions, QUIET_PATHS } from './app/app.module';
 import { loadEnv } from './env';
-import { INSTALLED_MODULES } from './module-catalog';
+import { loadEnabledModules } from './module-catalog';
 
 async function bootstrap(): Promise<void> {
+  getGlobalScope().setTag('service', 'api');
   const env = loadEnv();
-  const app = await NestFactory.create(AppModule.forRoot(env), {
+  const enabled = await loadEnabledModules(env.DATABASE_URL);
+  const app = await NestFactory.create(AppModule.forRoot(env, enabled), {
     bufferLogs: true,
+    bodyParser: false,
   });
   const logger = app.get(Logger);
   app.useLogger(logger);
 
   app.use(helmet());
   app.getHttpAdapter().getInstance().disable('x-powered-by');
+  mountAuth(app, {
+    internalTokens: authOptions(env).internalTokens,
+    openPaths: QUIET_PATHS,
+  });
+  app.use(express.json({ limit: '100kb' }));
   app.setGlobalPrefix('api');
   app.enableShutdownHooks();
 
   await app.listen(env.API_PORT, env.API_HOST);
   logger.log(
-    `API listening on ${env.API_HOST}:${env.API_PORT}. Installed modules: ${INSTALLED_MODULES.map((m) => m.key).join(', ')}`,
+    `API listening on ${env.API_HOST}:${env.API_PORT}. Enabled modules: ${[...enabled].join(', ')}`,
     'Bootstrap',
   );
 
@@ -37,6 +49,12 @@ async function bootstrap(): Promise<void> {
 }
 
 bootstrap().catch((err: unknown) => {
-  console.error(err instanceof Error ? err.message : err);
+  console.error(
+    err instanceof Error
+      ? process.env['NODE_ENV'] === 'production'
+        ? err.message
+        : (err.stack ?? err.message)
+      : err,
+  );
   process.exit(1);
 });

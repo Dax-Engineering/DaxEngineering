@@ -14,6 +14,12 @@
       "types": "./src/server.ts",
       "import": "./src/server.ts",
       "default": "./src/server.ts"
+    },
+    "./styles.css": "./src/styles/dax.css",
+    "./fonts": {
+      "types": "./src/lib/fonts.ts",
+      "import": "./src/lib/fonts.ts",
+      "default": "./src/lib/fonts.ts"
     }
   },
   "nx": {
@@ -22,5 +28,19 @@
       "scope:platform",
       "type:web"
     ]
+  },
+  "dependencies": {
+    "@dax/contracts": "workspace:*",
+    "@dax/platform-contract": "workspace:*",
+    "@mantine/core": "9.7.5",
+    "@mantine/dates": "9.7.5",
+    "@mantine/hooks": "9.7.5",
+    "barcode-detector": "3.2.3",
+    "better-auth": "1.7.18",
+    "dayjs": "1.11.23",
+    "lottie-web": "5.13.0",
+    "next": "~16.4.5",
+    "react": "^19.3.1",
+    "react-qr-code": "2.2.0"
   }
 }

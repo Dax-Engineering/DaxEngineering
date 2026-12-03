@@ -1,0 +1,3615 @@
+:root {
+  --dax-bg: #f3f5f8;
+  --dax-panel: #ffffff;
+  --dax-soft: #f1f3f6;
+  --dax-line: #e5e8ed;
+  --dax-line-strong: #d3d8df;
+  --dax-ink: #12232a;
+  --dax-brand: #162568;
+  --dax-logo: #312f94;
+  --dax-muted: #5f6a74;
+  --dax-on-ink: #ffffff;
+  --dax-hi: #ee7a12;
+  --dax-hi-soft: #fff2e5;
+  --dax-int: #1f7ae0;
+  --dax-int-soft: #e8f1fd;
+  --dax-ext: #7b4fd6;
+  --dax-ext-soft: #f1ebfc;
+  --dax-ok: #1d9a60;
+  --dax-ok-soft: #e3f5ec;
+  --dax-bad: #d63c3c;
+  --dax-bad-soft: #fdecec;
+  --dax-yel: #e6b400;
+  --dax-yel-soft: #fff6d1;
+  --dax-yel-ink: #6e5300;
+  --dax-tint-orange: #fff3e8;
+  --dax-tint-blue: #edf4fe;
+  --dax-tint-red: #fdeeee;
+  --dax-tint-gray: #f4f5f7;
+  --dax-shadow-card:
+    0 1px 2px rgba(16, 24, 32, 0.04), 0 16px 40px -18px rgba(16, 24, 32, 0.16);
+  --dax-shadow: 0 18px 50px rgba(15, 25, 35, 0.22);
+  --dax-radius-card: 28px;
+  --dax-top-h: 84px;
+  --dax-f-body:
+    var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --dax-f-mono:
+    var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, Menlo, Consolas,
+    monospace;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --dax-bg: #0f1418;
+  --dax-panel: #171e24;
+  --dax-soft: #1d262d;
+  --dax-line: #26313a;
+  --dax-line-strong: #334150;
+  --dax-ink: #e9eef2;
+  --dax-brand: #8c9fe6;
+  --dax-logo: #a9adf2;
+  --dax-muted: #93a0ab;
+  --dax-on-ink: #0f1418;
+  --dax-hi: #f0912f;
+  --dax-hi-soft: #3a2614;
+  --dax-int: #5ea1f2;
+  --dax-int-soft: #16273b;
+  --dax-ext: #a585f0;
+  --dax-ext-soft: #241b38;
+  --dax-ok: #4cc48a;
+  --dax-ok-soft: #14301f;
+  --dax-bad: #f07272;
+  --dax-bad-soft: #3a1a1a;
+  --dax-yel: #f0c93a;
+  --dax-yel-soft: #352c0c;
+  --dax-yel-ink: #f3d977;
+  --dax-tint-orange: #2a1f15;
+  --dax-tint-blue: #15212e;
+  --dax-tint-red: #2d1818;
+  --dax-tint-gray: #1b2229;
+  --dax-shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -18px rgba(0, 0, 0, 0.6);
+  --dax-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+:root,
+:root[data-mantine-color-scheme] {
+  --mantine-color-body: var(--dax-bg);
+  --mantine-color-text: var(--dax-ink);
+  --mantine-color-dimmed: var(--dax-muted);
+  --mantine-color-default-border: var(--dax-line-strong);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--dax-bg);
+  color: var(--dax-ink);
+  font-family: var(--dax-f-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dax-mono {
+  font-family: var(--dax-f-mono);
+  font-weight: 500;
+}
+
+.dax-muted {
+  color: var(--dax-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dax-int);
+  outline-offset: 2px;
+}
+
+/* App frame: brand header, icon rail on the left, cards in the work area */
+.dax-top {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  height: var(--dax-top-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+  background: var(--dax-bg);
+}
+.dax-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--dax-bg), transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+.dax-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--dax-logo);
+  flex: none;
+}
+.dax-logo {
+  --logo-h: 30px;
+  display: inline-flex;
+  flex-direction: column;
+}
+.dax-logo svg {
+  height: var(--logo-h);
+  width: auto;
+  display: block;
+}
+.dax-logo-sub {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--logo-h) * 0.18);
+  font-size: max(7.5px, calc(var(--logo-h) * 0.29));
+  font-weight: 600;
+  line-height: 0.8;
+}
+.dax-app-pill {
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  white-space: nowrap;
+}
+.dax-top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dax-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--dax-line);
+  border-radius: 999px;
+  padding: 5px 14px 5px 5px;
+  background: var(--dax-panel);
+  cursor: pointer;
+  color: var(--dax-ink);
+  font: inherit;
+}
+.dax-me:hover {
+  border-color: var(--dax-line-strong);
+}
+.dax-me div b {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-align: left;
+}
+.dax-me div span {
+  display: block;
+  font-size: 12px;
+  color: var(--dax-muted);
+  line-height: 1.2;
+  text-align: left;
+}
+.dax-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #fff;
+  background: var(--av, var(--dax-int));
+  flex: none;
+}
+
+.dax-shell {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 32px 48px 20px;
+}
+.dax-rail {
+  z-index: 30;
+  position: sticky;
+  top: calc(var(--dax-top-h) + 18px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+.dax-rail a {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dax-panel);
+  color: var(--dax-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--dax-shadow-card);
+  transition: transform 0.15s;
+  text-decoration: none;
+}
+.dax-rail a:hover {
+  transform: translateY(-1px);
+}
+.dax-rail a[aria-current='page'] {
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+}
+.dax-rail .tip {
+  position: absolute;
+  left: 66px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--dax-ink);
+  color: var(--dax-on-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 5;
+}
+.dax-rail a:hover .tip,
+.dax-rail a:focus-visible .tip {
+  opacity: 1;
+}
+.dax-rail-toggle {
+  width: 40px;
+  height: 40px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dax-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: inherit;
+}
+.dax-rail-toggle:hover {
+  background: var(--dax-soft);
+  color: var(--dax-ink);
+}
+.dax-rail-toggle .dax-ico {
+  transform: rotate(-90deg);
+}
+.dax-shell.rail-open {
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+.rail-open .dax-rail {
+  align-items: stretch;
+  gap: 8px;
+}
+.rail-open .dax-rail a,
+.rail-open .dax-rail-toggle {
+  width: auto;
+  height: 48px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+}
+.rail-open .dax-rail a .name,
+.rail-open .dax-rail-toggle .name {
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rail-open .dax-rail-toggle {
+  height: 40px;
+  font-size: 13px;
+}
+.rail-open .dax-rail-toggle .dax-ico {
+  transform: rotate(90deg);
+}
+.dax-bottom {
+  display: none;
+}
+.dax-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+svg.dax-ico {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page head */
+.dax-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dax-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dax-muted);
+}
+.dax-h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 2px 0 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.dax-lede {
+  color: var(--dax-muted);
+  max-width: 70ch;
+  margin: 8px 0 0;
+}
+.dax-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dax-muted);
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+.dax-back:hover {
+  color: var(--dax-ink);
+}
+
+/* Cards */
+.dax-card {
+  background: var(--dax-panel);
+  border-radius: var(--dax-radius-card);
+  padding: 24px 26px;
+  box-shadow: var(--dax-shadow-card);
+  min-width: 0;
+}
+.dax-card-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.dax-card-h h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.dax-card.flush {
+  padding: 0 0 8px;
+  overflow: hidden;
+}
+.dax-card.flush > .dax-card-h {
+  padding: 22px 26px 0;
+}
+/* A plain list in a flush card lines up with the card heading */
+.dax-card.flush > .dax-list {
+  padding: 10px 22px 10px;
+}
+.dax-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 20px;
+}
+
+/* KPI tiles */
+.dax-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 16px;
+}
+.dax-kpi {
+  display: block;
+  background: var(--dax-panel);
+  border-radius: 24px;
+  padding: 18px 20px;
+  box-shadow: var(--dax-shadow-card);
+  position: relative;
+  overflow: hidden;
+  color: var(--dax-ink);
+  text-decoration: none;
+  transition: transform 0.12s;
+}
+a.dax-kpi:hover {
+  transform: translateY(-1px);
+}
+.dax-kpi::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 36px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--c, var(--dax-ink));
+}
+.dax-kpi .l {
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-kpi .v {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tinted action tiles, like the prototype's task cards */
+.dax-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+}
+.dax-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 22px;
+  padding: 18px 20px;
+  color: var(--dax-ink);
+  text-decoration: none;
+  transition: transform 0.12s;
+  background: var(--dax-tint-gray);
+}
+.dax-tile:hover {
+  transform: translateY(-1px);
+}
+.dax-tile.orange {
+  background: var(--dax-tint-orange);
+}
+.dax-tile.blue {
+  background: var(--dax-tint-blue);
+}
+.dax-tile.red {
+  background: var(--dax-tint-red);
+}
+.dax-tile .badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--dax-on-ink);
+  background: var(--dax-ink);
+  margin-bottom: 4px;
+}
+.dax-tile b {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.dax-tile .sub {
+  color: var(--dax-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Pills and chips */
+.dax-tag {
+  background: color-mix(in srgb, var(--dax-brand) 10%, transparent);
+  color: var(--dax-brand);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 2px 8px;
+  margin-top: 4px;
+}
+.dax-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: var(--dax-soft);
+  color: var(--dax-muted);
+}
+.dax-pill.ok {
+  background: var(--dax-ok-soft);
+  color: var(--dax-ok);
+}
+.dax-pill.bad {
+  background: var(--dax-bad-soft);
+  color: var(--dax-bad);
+}
+.dax-pill.hi {
+  background: var(--dax-hi-soft);
+  color: var(--dax-ink);
+  border-color: var(--dax-hi);
+}
+.dax-pill.int {
+  background: var(--dax-int-soft);
+  color: var(--dax-int);
+}
+.dax-pill.ext {
+  background: var(--dax-ext-soft);
+  color: var(--dax-ext);
+}
+.dax-pill.yel {
+  background: var(--dax-yel-soft);
+  color: var(--dax-yel-ink);
+}
+.dax-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dax-chips a,
+.dax-chips button {
+  border: 1.5px solid var(--dax-line-strong);
+  background: var(--dax-panel);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--dax-ink);
+  text-decoration: none;
+  font-family: inherit;
+}
+.dax-chips a:hover,
+.dax-chips button:hover {
+  border-color: var(--dax-brand);
+}
+.dax-chips [aria-pressed='true'],
+.dax-chips [aria-current='true'] {
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  border-color: var(--dax-brand);
+}
+
+.dax-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 -2px 0 var(--dax-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dax-tabs a {
+  padding: 10px 14px;
+  border-bottom: 4px solid transparent;
+  color: var(--dax-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dax-tabs a:hover {
+  color: var(--dax-ink);
+}
+.dax-tabs a[aria-current='page'] {
+  color: var(--dax-brand);
+  font-weight: 700;
+  border-bottom-color: var(--dax-brand);
+}
+
+.dax-chip-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+.dax-chip-groups > .dax-chips + .dax-chips {
+  padding-left: 20px;
+  border-left: 1.5px solid var(--dax-line);
+}
+
+.dax-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--dax-muted);
+  background: var(--dax-soft);
+  border-radius: 20px;
+}
+.dax-empty b {
+  display: block;
+  color: var(--dax-ink);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Facts list for detail pages */
+.dax-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+  font-size: 14px;
+}
+.dax-facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dax-muted);
+}
+.dax-facts dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+/* At-a-glance counts: big numbers on soft tiles */
+.dax-facts.big {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.dax-facts.big > div {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--dax-soft);
+}
+.dax-facts.big dt {
+  font-size: 13px;
+}
+.dax-facts.big dd {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables inside cards */
+.dax-card .mantine-Table-table th,
+.dax-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dax-muted);
+  white-space: nowrap;
+  border-bottom: 1.5px solid var(--dax-line-strong);
+}
+.dax-card .mantine-Table-table td {
+  border-bottom-color: var(--dax-line);
+}
+
+/* Utilities */
+.dax-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.dax-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.dax-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dax-sub {
+  display: block;
+  color: var(--dax-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.dax-link {
+  color: var(--dax-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.dax-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Round header button, like the prototype's primary buttons */
+.dax-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 10px 18px 10px 14px;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.12s;
+}
+.dax-cta:hover {
+  opacity: 0.9;
+}
+button.dax-cta {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.dax-cta.quiet {
+  background: transparent;
+  color: var(--dax-brand);
+  box-shadow: inset 0 0 0 1.5px var(--dax-brand);
+}
+
+/* Inbox bell in the header, with an unread badge */
+.dax-bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  color: var(--dax-brand);
+  box-shadow: inset 0 0 0 1.5px var(--dax-line-strong);
+  text-decoration: none;
+}
+.dax-bell:hover {
+  box-shadow: inset 0 0 0 1.5px var(--dax-brand);
+}
+.dax-bell-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Pill search box with an inline icon */
+.dax-search {
+  flex: 1 1 380px;
+  width: min(520px, 100%);
+  min-width: min(340px, 100%);
+  max-width: 520px;
+}
+.dax-search label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--dax-line-strong);
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: var(--dax-panel);
+  color: var(--dax-muted);
+  cursor: text;
+}
+.dax-search label:focus-within {
+  border-color: var(--dax-brand);
+}
+.dax-search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--dax-ink);
+}
+.dax-search input::placeholder {
+  color: var(--dax-muted);
+}
+.dax-search.wide {
+  width: 100%;
+  max-width: none;
+}
+.dax-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  flex: 0 1 560px;
+  min-width: min(340px, 100%);
+  margin-left: auto;
+}
+
+/* Filters and toolbars inside a card */
+.dax-card-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dax-card.flush > .dax-card-tools {
+  padding: 0 26px;
+}
+/* The toolbar stacks its parts, so a search box's flex width would become its height. */
+.dax-card-tools > .dax-search {
+  flex: 0 0 auto;
+}
+.dax-card.flush > .dax-card-h + .dax-card-tools {
+  margin-top: 0;
+}
+.dax-card.flush > .dax-card-tools:first-child {
+  padding-top: 22px;
+}
+.dax-card.flush > .dax-card-body {
+  padding: 0 26px 22px;
+}
+.dax-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: flex-end;
+}
+
+/* Phone list rows inside a flush card */
+.dax-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--dax-line);
+}
+.dax-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 18px;
+  border-top: 1px solid var(--dax-line);
+  min-width: 0;
+}
+.dax-row:first-child {
+  border-top: 0;
+}
+.dax-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Short linked list for dashboard cards */
+.dax-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dax-list li {
+  border-top: 1px solid var(--dax-line);
+}
+.dax-list li:first-child {
+  border-top: 0;
+}
+.dax-list a,
+.dax-list .dax-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 4px;
+  color: var(--dax-ink);
+  text-decoration: none;
+  border-radius: 12px;
+}
+.dax-list a:hover {
+  background: var(--dax-soft);
+}
+.dax-list .t {
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-list .s {
+  color: var(--dax-muted);
+  font-size: 13px;
+  grid-column: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-list .a {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inbox rows: the message opens its page; unread ones carry a dot */
+.dax-list li.dax-inbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dax-inbox-row form {
+  flex: 1;
+  min-width: 0;
+}
+.dax-inbox-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 4px 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--dax-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.dax-inbox-open:hover {
+  background: var(--dax-soft);
+}
+.dax-inbox-open .t {
+  font-weight: 500;
+}
+.dax-inbox-row[data-unread] .dax-inbox-open .t {
+  font-weight: 700;
+}
+.dax-inbox-row[data-unread] .dax-inbox-open::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dax-brand);
+}
+.dax-inbox-open .t,
+.dax-inbox-open .s {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* Superseded part families in lists: a "Supersedes" control opens one row per number */
+.dax-fam-toggle {
+  display: flex;
+  width: fit-content;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 3px 4px 3px 9px;
+  border: 1px solid var(--dax-line-strong);
+  border-radius: 12px;
+  background: var(--dax-panel);
+  cursor: pointer;
+  max-width: 360px;
+  transition: border-color 0.15s;
+}
+.dax-fam-toggle:hover {
+  border-color: var(--dax-brand);
+}
+.dax-fam-check {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.dax-fam-caret {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--dax-soft);
+  color: var(--dax-brand);
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+.dax-fam-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dax-muted);
+}
+.dax-fam-check:focus-visible ~ .dax-fam-caret {
+  outline: 2px solid var(--dax-int);
+  outline-offset: 2px;
+}
+.dax-fam-badge {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--dax-line);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.dax-fam-badge > span {
+  padding: 1px 6px;
+}
+.dax-fam-badge .pn {
+  font-family: var(--dax-f-mono);
+  font-weight: 500;
+  background: var(--dax-soft);
+  color: var(--dax-ink);
+}
+.dax-fam-badge .q {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--dax-panel);
+}
+.dax-fam-badge[data-empty] {
+  opacity: 0.5;
+}
+/* Open: rotate the caret, tint the part's own row and show its numbers. */
+tbody:has(.dax-fam-check:checked) .dax-fam-caret {
+  transform: rotate(90deg);
+}
+tbody:has(.dax-fam-check:checked) .dax-fam-toggle {
+  border-color: var(--dax-brand);
+}
+tbody:has(.dax-fam-check:checked) > tr:first-child > td {
+  background: var(--dax-int-soft);
+}
+.dax-fam-sub {
+  display: none;
+}
+tbody:has(.dax-fam-check:checked) .dax-fam-sub {
+  display: table-row;
+}
+.dax-fam-sub td {
+  background: var(--dax-soft);
+  font-size: 13px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.dax-fam-member {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-left: 30px;
+}
+/* Tree line from the part down to each number. */
+.dax-fam-member::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: -14px;
+  width: 12px;
+  height: 24px;
+  border-left: 2px solid var(--dax-line-strong);
+  border-bottom: 2px solid var(--dax-line-strong);
+  border-bottom-left-radius: 6px;
+}
+.dax-fam-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dax-hi);
+  flex: none;
+}
+.dax-fam-dot[data-current] {
+  background: var(--dax-ok);
+}
+.dax-fam-share {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 4px 0 0 auto;
+  border-radius: 999px;
+  background: var(--dax-line);
+  overflow: hidden;
+}
+.dax-fam-share i {
+  display: block;
+  height: 100%;
+  background: var(--dax-hi);
+}
+.dax-fam-share i[data-current] {
+  background: var(--dax-ok);
+}
+.dax-fam-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dax-fam-bar {
+  display: flex;
+  gap: 2px;
+  width: 104px;
+  height: 7px;
+}
+.dax-fam-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--dax-hi);
+}
+.dax-fam-bar i[data-shade='1'] {
+  opacity: 0.6;
+}
+.dax-fam-bar i[data-current] {
+  background: var(--dax-ok);
+}
+.dax-fam-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--dax-muted);
+  white-space: nowrap;
+}
+.dax-fam-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dax-fam-legend b {
+  color: var(--dax-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dax-fam-legend i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--dax-hi);
+}
+.dax-fam-legend i[data-current] {
+  background: var(--dax-ok);
+}
+.dax-row .dax-fam-bar-wrap {
+  align-items: flex-start;
+}
+.dax-fam-details {
+  border: 1px solid var(--dax-line);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.dax-fam-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--dax-brand);
+  font-weight: 600;
+}
+.dax-fam-details ul {
+  list-style: none;
+  margin: 6px 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dax-fam-details li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Soft inset panel for nested blocks inside a card */
+.dax-inset {
+  background: var(--dax-soft);
+  border-radius: 20px;
+  padding: 16px 18px;
+}
+.dax-card .dax-paper {
+  box-shadow: none;
+  background: var(--dax-soft);
+}
+
+/* Square code badge, e.g. a zone letter */
+.dax-zone {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--dax-ink);
+  color: var(--dax-on-ink);
+  font-family: var(--dax-f-mono);
+  font-weight: 600;
+  font-size: 15px;
+  flex: none;
+}
+
+/* Figures row, e.g. stock on an item page */
+.dax-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+.dax-fig {
+  background: var(--dax-soft);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.dax-fig .l {
+  font-size: 12.5px;
+  color: var(--dax-muted);
+  font-weight: 500;
+}
+.dax-fig .v {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.dax-fig .v small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dax-muted);
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.dax-fig.bad {
+  background: var(--dax-bad-soft);
+}
+.dax-fig.bad .v {
+  color: var(--dax-bad);
+}
+
+/* Auth screens: wordmark over one centred card */
+.dax-auth {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px 64px;
+  gap: 28px;
+}
+.dax-auth .dax-logo {
+  --logo-h: 46px;
+}
+.dax-auth-card {
+  width: min(440px, 100%);
+  background: var(--dax-panel);
+  border-radius: var(--dax-radius-card);
+  box-shadow: var(--dax-shadow-card);
+  padding: 30px 30px 28px;
+}
+.dax-auth-card .dax-eyebrow {
+  margin-bottom: 2px;
+}
+.dax-auth-card h1 {
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-wrap: balance;
+}
+.dax-auth-card .dax-lede {
+  font-size: 14.5px;
+  margin-top: 6px;
+}
+.dax-auth-body {
+  margin-top: 22px;
+}
+
+/* Two-step sign-in setup: two columns, then a full-width confirm row */
+.dax-auth-card:has(.dax-2fa) {
+  width: min(820px, 100%);
+}
+.dax-2fa {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dax-2fa-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.dax-2fa-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--dax-line);
+  border-radius: 20px;
+  background: var(--dax-panel);
+}
+.dax-2fa-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.dax-2fa-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.dax-2fa-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+/* QR stays on white in dark mode so phones can read it */
+.dax-2fa-qr {
+  align-self: center;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--dax-line);
+  border-radius: 16px;
+  line-height: 0;
+}
+.dax-2fa-key.mantine-Code-root {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dax-2fa-codes {
+  list-style: none;
+  margin: 0;
+  padding: 14px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 10px 16px;
+  background: var(--dax-soft);
+  border-radius: 14px;
+  font-family: var(--dax-f-mono);
+  font-size: 14px;
+  counter-reset: code;
+}
+.dax-2fa-codes li {
+  counter-increment: code;
+  white-space: nowrap;
+}
+.dax-2fa-codes li::before {
+  content: counter(code) '.';
+  display: inline-block;
+  width: 2.2ch;
+  margin-right: 6px;
+  color: var(--dax-muted);
+  font-size: 12px;
+  text-align: right;
+}
+.dax-2fa-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--dax-soft);
+}
+.dax-2fa-confirm-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.dax-2fa-pin {
+  flex: 1;
+  max-width: 380px;
+}
+.dax-2fa-confirm-row .mantine-Button-root {
+  margin-left: auto;
+  height: 52px;
+  padding-inline: 22px;
+}
+@container (max-width: 620px) {
+  .dax-2fa-cols {
+    grid-template-columns: 1fr;
+  }
+  .dax-2fa-confirm-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dax-2fa-pin {
+    max-width: none;
+  }
+  .dax-2fa-confirm-row .mantine-Button-root {
+    margin-left: 0;
+  }
+}
+
+/* Mantine tables inside cards: no stripes, roomy edges */
+.dax-card .mantine-Table-table {
+  font-size: 14px;
+}
+.dax-card.flush .mantine-Table-table th:first-child,
+.dax-card.flush .mantine-Table-table td:first-child {
+  padding-left: 26px;
+}
+.dax-card.flush .mantine-Table-table th:last-child,
+.dax-card.flush .mantine-Table-table td:last-child {
+  padding-right: 26px;
+}
+.dax-card .mantine-Table-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.dax-card.flush > .mantine-Table-scrollContainer:last-child,
+.dax-card.flush > :last-child {
+  margin-bottom: 0;
+}
+.dax-card.flush > .dax-pad-b {
+  padding-bottom: 8px;
+}
+
+/* Floating bar for a selection, above the phone nav */
+.dax-selbar {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  box-shadow: var(--dax-shadow);
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+}
+.dax-selbar b {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+/* Numbered pages under a list: info left, pages middle, rows-per-page right */
+.dax-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 14px 4px 2px;
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-card.flush > .dax-pager {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--dax-line);
+}
+.dax-pager-info {
+  font-variant-numeric: tabular-nums;
+}
+.dax-pager-pages,
+.dax-pager-sizes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dax-pager-sizes {
+  gap: 2px;
+}
+.dax-pager-sizes > :first-child {
+  margin-left: 6px;
+}
+.dax-pager-num,
+.dax-pager-step {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  color: var(--dax-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.dax-pager-num:hover,
+a.dax-pager-step:hover {
+  background: var(--dax-soft);
+}
+.dax-pager-num[aria-current] {
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+}
+.dax-pager-step[aria-disabled='true'] {
+  color: var(--dax-line-strong);
+}
+.dax-pager-step.next svg {
+  transform: rotate(180deg);
+}
+.dax-pager-gap {
+  min-width: 20px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .dax-pager {
+    justify-content: center;
+  }
+  .dax-pager-info {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --dax-top-h: 64px;
+  }
+  .dax-top {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .dax-app-pill {
+    display: none;
+  }
+  .dax-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 16px 96px;
+    gap: 14px;
+  }
+  /* Phones use the bottom bar instead of the side rail */
+  .dax-rail {
+    display: none;
+  }
+  .dax-bottom {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: end;
+    padding: 6px 6px 8px;
+    border-radius: 28px;
+    background: var(--dax-panel);
+    box-shadow: var(--dax-shadow);
+  }
+  .dax-bottom > a,
+  .dax-bottom > button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px 2px 2px;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    color: var(--dax-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .dax-bottom > a span,
+  .dax-bottom > button span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dax-bottom > [aria-current='page'] {
+    color: var(--dax-brand);
+  }
+  /* The raised Scan button sits above the bar's top edge */
+  .dax-bottom > a.dax-bottom-scan {
+    margin-top: -30px;
+    color: var(--dax-ink);
+  }
+  .dax-bottom-scan svg {
+    box-sizing: content-box;
+    width: 28px;
+    height: 28px;
+    padding: 16px;
+    border-radius: 50%;
+    background: var(--dax-brand);
+    color: var(--dax-on-ink);
+    box-shadow:
+      0 0 0 5px var(--dax-panel),
+      0 8px 22px rgba(22, 37, 104, 0.35);
+  }
+  .dax-bottom-scan:active svg {
+    transform: scale(0.96);
+  }
+  .dax-h1 {
+    font-size: 32px;
+  }
+  .dax-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+  .dax-card.flush > .dax-card-h {
+    padding: 18px 18px 0;
+  }
+  .dax-card.flush > .dax-list {
+    padding: 8px 14px;
+  }
+  .dax-card.flush > .dax-card-tools {
+    padding: 0 18px;
+  }
+  .dax-card.flush > .dax-card-tools:first-child {
+    padding-top: 18px;
+  }
+  .dax-card.flush > .dax-card-body {
+    padding: 0 18px 18px;
+  }
+  .dax-card.flush .mantine-Table-table th:first-child,
+  .dax-card.flush .mantine-Table-table td:first-child {
+    padding-left: 18px;
+  }
+  .dax-card.flush .mantine-Table-table th:last-child,
+  .dax-card.flush .mantine-Table-table td:last-child {
+    padding-right: 18px;
+  }
+  .dax-cta,
+  .dax-pc-only {
+    display: none;
+  }
+  .dax-selbar {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .dax-search {
+    width: 100%;
+  }
+  .dax-auth-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+}
+@media (max-width: 560px) {
+  .dax-brand .dax-logo {
+    --logo-h: 25px;
+  }
+  .dax-me div {
+    display: none;
+  }
+  .dax-me {
+    padding: 4px;
+  }
+}
+
+/* Mantine Paper and Card become prototype cards */
+.dax-paper {
+  background-color: var(--dax-panel);
+}
+.dax-paper[data-with-border] {
+  border-color: transparent;
+}
+.mantine-Table-thead {
+  background: transparent;
+}
+
+/* Plain switches: soft grey track, white knob, green when on */
+.dax-switch-track {
+  border: 0;
+  background-color: var(--dax-line-strong);
+  cursor: pointer;
+}
+.dax-switch-thumb {
+  border: 0;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(16, 24, 32, 0.25);
+}
+input:checked + .dax-switch-track {
+  background-color: var(--dax-ok);
+}
+input:checked + .dax-switch-track .dax-switch-thumb {
+  background-color: #fff;
+}
+
+/* Module cards: name and switch on one line, footer pinned to the bottom */
+.dax-module {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+.dax-module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dax-module-top h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.dax-module-text {
+  margin: 0;
+  color: var(--dax-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dax-module-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Receiving: line cards, steppers and the sticky action bar */
+.dax-line {
+  background: var(--dax-soft);
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--dax-line);
+  min-width: 0;
+}
+/* Status shows as a soft tint with a matching outline, not a side stripe */
+.dax-line[data-tone='ok'] {
+  background: var(--dax-ok-soft);
+  border-color: color-mix(in srgb, var(--dax-ok) 35%, transparent);
+}
+.dax-line[data-tone='bad'] {
+  background: var(--dax-bad-soft);
+  border-color: color-mix(in srgb, var(--dax-bad) 35%, transparent);
+}
+.dax-line[data-tone='yel'] {
+  background: var(--dax-yel-soft);
+  border-color: color-mix(in srgb, var(--dax-yel) 45%, transparent);
+}
+.dax-line[data-flash='true'] {
+  box-shadow: 0 0 0 3px var(--dax-int);
+}
+.dax-line-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.dax-line-top .p {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.dax-steppers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.dax-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dax-stepper > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dax-muted);
+}
+.dax-stepper > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  gap: 8px;
+  align-items: center;
+}
+.dax-stepper input {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dax-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dax-line);
+  overflow: hidden;
+}
+.dax-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--dax-ok);
+  border-radius: inherit;
+}
+.dax-bar {
+  position: sticky;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  border-radius: 22px;
+  background: var(--dax-panel);
+  box-shadow: var(--dax-shadow);
+}
+.dax-bar .note {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.dax-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--dax-soft);
+  color: var(--dax-ink);
+  text-decoration: none;
+  min-width: 0;
+  font-size: 13px;
+}
+.dax-photo:hover {
+  background: var(--dax-line);
+}
+.dax-photo img,
+.dax-photo .ph {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--dax-panel);
+  display: grid;
+  place-items: center;
+  color: var(--dax-muted);
+}
+.dax-photo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-qty-in {
+  color: var(--dax-ok);
+  font-weight: 600;
+}
+.dax-qty-out {
+  color: var(--dax-bad);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .dax-bar {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .dax-line {
+    padding: 14px;
+  }
+}
+
+/* Locations: add-zone row and zone cards */
+.dax-zone-add {
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px dashed var(--dax-line-strong);
+}
+.dax-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.dax-zone-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--dax-line);
+  background: var(--dax-soft);
+  min-width: 0;
+}
+.dax-zone-card[data-off='true'] {
+  opacity: 0.65;
+}
+.dax-zone-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+/* Level with the 40px code badge, whatever the name's length. */
+.dax-zone-card-top > .mantine-Switch-root {
+  flex: none;
+  margin-top: 8px;
+}
+.dax-zone-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.dax-zone-card-name {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.dax-zone-card-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--dax-line);
+}
+
+/* Bins table: zone groups that open and close */
+.dax-zone.sm {
+  min-width: 34px;
+  height: 28px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.dax-zone-row,
+.dax-zone-row > td {
+  background: var(--dax-soft);
+}
+div.dax-zone-row {
+  padding: 4px 10px;
+  border-top: 1px solid var(--dax-line);
+}
+.dax-zone-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--dax-ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.dax-zone-head b {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.dax-zone-head .dax-muted {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dax-zone-head:focus-visible {
+  outline: 2px solid var(--dax-int);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.dax-zone-chevron {
+  display: inline-grid;
+  place-items: center;
+  color: var(--dax-muted);
+  transform: rotate(-90deg);
+  transition: transform 0.15s;
+}
+.dax-zone-chevron[data-open='true'] {
+  transform: none;
+}
+
+/* Scanner: aiming frame. Rounded corner brackets; a square with a sweeping
+   glow for QR codes, a wide strip with a laser for barcodes. Green pop on a
+   hit, red shake on a miss. */
+.dax-scan-frame {
+  --c: rgba(255, 255, 255, 0.95);
+  --arm: 28px;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(76cqw, 110cqh);
+  height: min(56cqw, 64cqh);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.36);
+  /* A new shape (QR to barcode) fades in; resizing it would lag */
+  animation: dax-scan-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes dax-scan-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.dax-scan-frame[data-target='qr'] {
+  --arm: 34px;
+  width: min(64cqw, 60cqh);
+  height: min(64cqw, 60cqh);
+  border-radius: 24px;
+}
+.dax-scan-frame[data-target='barcode'] {
+  width: min(86cqw, 560px);
+  height: min(36cqw, 44cqh, 220px);
+}
+
+/* Corner brackets: a border masked down to its four corners */
+.dax-scan-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 4px solid var(--c);
+  border-radius: inherit;
+  -webkit-mask: conic-gradient(
+      at var(--arm) var(--arm),
+      transparent 75%,
+      #000 0
+    )
+    0 0 / calc(100% - var(--arm)) calc(100% - var(--arm));
+  mask: conic-gradient(at var(--arm) var(--arm), transparent 75%, #000 0) 0 0 /
+    calc(100% - var(--arm)) calc(100% - var(--arm));
+  transition: border-color 0.15s;
+}
+/* A faint full outline so the shape reads at a glance */
+.dax-scan-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+}
+
+/* Moving light: a soft band for QR (and the general box) */
+.dax-scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40%;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(120, 190, 255, 0.26) 85%,
+    rgba(170, 215, 255, 0.8)
+  );
+  border-bottom: 2px solid rgba(190, 225, 255, 0.95);
+  animation: dax-scan-sweep 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transition: opacity 0.15s;
+}
+@keyframes dax-scan-sweep {
+  to {
+    top: 100%;
+  }
+}
+/* ...and a red laser that travels up and down the barcode strip */
+.dax-scan-frame[data-target='barcode'] .dax-scan-laser {
+  left: 6%;
+  right: 6%;
+  top: 14%;
+  height: 2px;
+  margin-top: -1px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff3b3b 15%,
+    #ff6b5e 50%,
+    #ff3b3b 85%,
+    transparent
+  );
+  box-shadow:
+    0 0 10px 2px rgba(255, 59, 59, 0.75),
+    0 0 28px 6px rgba(255, 59, 59, 0.3);
+  animation: dax-scan-laser 1.6s ease-in-out infinite alternate;
+}
+@keyframes dax-scan-laser {
+  to {
+    top: 86%;
+  }
+}
+.dax-scan-frame[data-flash] .dax-scan-laser {
+  opacity: 0;
+}
+
+/* Result: colour the corners, fill the frame, pop or shake */
+.dax-scan-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dax-scan-frame[data-flash='ok'] {
+  --c: #34d17f;
+  /* Keep the fade-in listed so it doesn't replay after the flash */
+  animation:
+    dax-scan-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    dax-scan-pop 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dax-scan-frame[data-flash='ok'] .dax-scan-hit {
+  animation: dax-scan-hit-ok 0.45s ease-out;
+}
+.dax-scan-frame[data-flash='miss'] {
+  --c: #ff5a5a;
+  animation:
+    dax-scan-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    dax-scan-shake 0.36s ease-in-out;
+}
+.dax-scan-frame[data-flash='miss'] .dax-scan-hit {
+  animation: dax-scan-hit-miss 0.45s ease-out;
+}
+@keyframes dax-scan-pop {
+  40% {
+    transform: scale(1.05);
+  }
+}
+@keyframes dax-scan-shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+@keyframes dax-scan-hit-ok {
+  from {
+    background: rgba(52, 209, 127, 0.38);
+    box-shadow: inset 0 0 0 3px rgba(52, 209, 127, 0.9);
+  }
+  to {
+    background: rgba(52, 209, 127, 0);
+    box-shadow: inset 0 0 0 3px rgba(52, 209, 127, 0);
+  }
+}
+@keyframes dax-scan-hit-miss {
+  from {
+    background: rgba(255, 90, 90, 0.34);
+  }
+  to {
+    background: rgba(255, 90, 90, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dax-scan-frame,
+  .dax-scan-frame[data-flash],
+  .dax-scan-laser,
+  .dax-scan-frame[data-target='barcode'] .dax-scan-laser {
+    animation: none;
+    transition: none;
+  }
+  .dax-scan-laser {
+    opacity: 0;
+  }
+  .dax-scan-frame[data-target='barcode'] .dax-scan-laser {
+    top: 50%;
+    opacity: 1;
+  }
+}
+
+/* "Scan with phone": a quiet header link, desktop only */
+.dax-phone-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--dax-line-strong);
+  border-radius: 999px;
+  padding: 9px 16px 9px 12px;
+  background: var(--dax-panel);
+  color: var(--dax-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dax-phone-btn:hover {
+  background: var(--dax-soft);
+}
+/* QR stays black on white in dark mode so phones can read it */
+.dax-phone-qr {
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  line-height: 0;
+}
+@media (max-width: 900px) {
+  .dax-phone-btn {
+    display: none;
+  }
+}
+
+/* Scan with a phone: connect card + live list */
+.dax-phone-live {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dax-ok);
+  box-shadow: 0 0 0 0 rgba(29, 154, 96, 0.5);
+  animation: dax-live 1.6s infinite;
+}
+@keyframes dax-live {
+  70% {
+    box-shadow: 0 0 0 10px rgba(29, 154, 96, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 154, 96, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dax-phone-live {
+    animation: none;
+  }
+}
+
+/* Scanner camera box: one fixed size whatever its state */
+.dax-scan-box {
+  container-type: size;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+.dax-scan-notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Phone scan line details */
+.dax-figs-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+  color: var(--dax-muted);
+}
+.dax-figs-mini b {
+  color: var(--dax-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dax-bin-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dax-bin-list li {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--dax-soft);
+  font-size: 13px;
+}
+
+/* Scanner, compact: round tool buttons floating on the camera */
+.dax-scan-tools {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.dax-scan-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 20, 24, 0.55);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.dax-scan-tools button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #12232a;
+}
+
+/* Scan with a phone (PC) */
+.dax-pp {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dax-pp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dax-pp-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dax-pp-list-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.dax-pp-list-head .dax-muted {
+  font-size: 13px;
+}
+.dax-pp-empty {
+  padding: 24px;
+  border-radius: var(--dax-radius-card);
+  background: var(--dax-panel);
+  box-shadow: var(--dax-shadow-card);
+}
+.dax-pp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dax-pp-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--dax-panel);
+  border: 1px solid var(--dax-line);
+  box-shadow: var(--dax-shadow-card);
+  animation: dax-pp-in 0.25s ease-out;
+}
+.dax-pp-line:not([data-known]) {
+  border-color: color-mix(in srgb, var(--dax-hi) 40%, transparent);
+  background: linear-gradient(90deg, var(--dax-hi-soft), var(--dax-panel) 40%);
+}
+@keyframes dax-pp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dax-pp-line {
+    animation: none;
+  }
+}
+.dax-pp-line-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--dax-ok-soft);
+  color: var(--dax-ok);
+}
+.dax-pp-line:not([data-known]) .dax-pp-line-ico {
+  background: var(--dax-hi-soft);
+  color: var(--dax-hi);
+}
+.dax-pp-line-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dax-pp-line-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.dax-pp-brand {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dax-int-soft);
+  color: var(--dax-int);
+}
+.dax-pp-line-desc {
+  color: var(--dax-muted);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-pp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.dax-pp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--dax-soft);
+  color: var(--dax-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dax-pp-tag.strong {
+  background: var(--dax-ink);
+  color: var(--dax-on-ink);
+}
+.dax-pp-tag.code .dax-mono {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-pp-tag.link {
+  color: var(--dax-int);
+  background: var(--dax-int-soft);
+}
+.dax-pp-line-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-pp-line-stock b {
+  color: var(--dax-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dax-pp-ago {
+  font-size: 11.5px;
+  opacity: 0.8;
+}
+.dax-pp-line-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.dax-pp-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--dax-soft);
+}
+.dax-pp-stepper button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dax-panel);
+  color: var(--dax-ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.dax-pp-stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dax-pp-stepper span {
+  min-width: 56px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.dax-pp-stepper small {
+  margin-left: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dax-muted);
+}
+.dax-pp-remove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dax-muted);
+  cursor: pointer;
+}
+.dax-pp-remove:hover {
+  background: var(--dax-bad-soft);
+  color: var(--dax-bad);
+}
+@media (max-width: 1100px) {
+  .dax-pp-line {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dax-pp-line-stock {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  .dax-pp-line-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* Scan with a phone (PC): a quiet connection card */
+.dax-pp-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: var(--dax-radius-card);
+  background: var(--dax-panel);
+  box-shadow: var(--dax-shadow-card);
+  min-width: 0;
+}
+.dax-pp-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+}
+.dax-pp-side:empty {
+  display: none;
+}
+.dax-pp-pc-cam {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dax-pp-pc-cam > .mantine-Stack-root {
+  width: 100%;
+}
+.dax-pp-qr {
+  flex: none;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--dax-line);
+}
+.dax-pp-qr .dax-phone-qr {
+  padding: 8px;
+  border-radius: 12px;
+}
+.dax-pp-hero-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dax-pp-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dax-pp-status h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dax-pp-phone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--dax-soft);
+  color: var(--dax-muted);
+}
+.dax-pp-hero[data-status='PAIRED'] .dax-pp-phone {
+  background: var(--dax-ok);
+  color: #ffffff;
+  animation: dax-live 1.8s infinite;
+}
+.dax-pp-timer {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--dax-soft);
+  font-family: var(--dax-f-mono);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dax-pp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.dax-pp-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.dax-pp-steps li > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dax-pp-steps li > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dax-pp-steps small {
+  color: var(--dax-muted);
+  font-size: 12.5px;
+}
+.dax-pp-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(420px, 100%);
+  padding: 5px 6px 5px 10px;
+  border: 1px solid var(--dax-line);
+  border-radius: 10px;
+  background: var(--dax-soft);
+  color: var(--dax-ink);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.dax-pp-url .dax-mono {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.dax-pp-url em {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--dax-panel);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--dax-brand);
+}
+.dax-pp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-pp-stats span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--dax-soft);
+}
+.dax-pp-stats b {
+  color: var(--dax-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dax-pp-stats span[data-warn] {
+  background: var(--dax-hi-soft);
+}
+.dax-pp-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dax-muted);
+}
+@media (max-width: 700px) {
+  .dax-pp-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dax-pp-side {
+    align-self: center;
+  }
+}
+
+/* Phone scanner page (/p): camera fills the screen, a themed sheet sits on
+   the bottom. Every part has a fixed size so nothing shifts while scanning. */
+.dax-ps {
+  /* Sheet height: just the pairing steps, or room for scans once paired */
+  --ps-sheet-max: min(46dvh, 420px);
+  --ps-sheet: min(
+    calc(292px + env(safe-area-inset-bottom, 0px)),
+    var(--ps-sheet-max)
+  );
+  --ps-lip: 26px;
+  --ps-top: max(12px, env(safe-area-inset-top));
+  --ps-glass: color-mix(in srgb, var(--dax-panel) 86%, transparent);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+  color: var(--dax-ink);
+}
+.dax-ps[data-live] {
+  --ps-sheet: var(--ps-sheet-max);
+}
+/* The camera never resizes (resizing live video is what makes it lag);
+   only the frame and buttons move to stay clear of the sheet. */
+.dax-ps-camera {
+  position: absolute;
+  inset: 0;
+}
+/* Centre the frame between the aim text and the sheet */
+.dax-ps-camera .dax-scan-frame {
+  top: calc(var(--ps-top) + 84px);
+  bottom: calc(var(--ps-sheet) + 72px);
+}
+.dax-ps-camera .dax-scan-tools {
+  right: 20px;
+  bottom: calc(var(--ps-sheet) + 16px);
+  gap: 12px;
+}
+.dax-ps-camera .dax-scan-notice {
+  padding-bottom: calc(var(--ps-sheet) + 20px);
+}
+
+/* Floating status over the camera */
+.dax-ps-top {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.dax-ps-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ps-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: auto;
+}
+.dax-ps-status {
+  min-width: 0;
+}
+.dax-ps-status svg {
+  flex: none;
+  color: var(--dax-muted);
+}
+.dax-ps[data-live] .dax-ps-status svg {
+  color: var(--dax-ok);
+}
+.dax-ps-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-ps-time {
+  flex: none;
+  font-family: var(--dax-f-mono);
+  font-variant-numeric: tabular-nums;
+}
+.dax-ps-time svg {
+  color: var(--dax-muted);
+}
+.dax-ps-aim {
+  position: absolute;
+  top: calc(var(--ps-top) + 52px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Bottom sheet */
+.dax-ps-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  /* Always full height; slid down so only the visible part shows. Sliding
+     (transform) is smooth, changing the height is not. */
+  height: var(--ps-sheet-max);
+  transform: translateY(max(0px, calc(var(--ps-sheet-max) - var(--ps-sheet))));
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  width: min(560px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 16px max(14px, env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--dax-panel);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+}
+.dax-ps-sheet > * {
+  flex: none;
+}
+.dax-ps-grip {
+  align-self: center;
+  width: 40px;
+  height: 5px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: var(--dax-line-strong);
+}
+
+/* Last result */
+.dax-ps-result {
+  box-sizing: border-box;
+  height: 88px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 20px;
+  background: var(--dax-soft);
+  border: 1px solid var(--dax-line);
+}
+.dax-ps-result-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--dax-int-soft);
+  color: var(--dax-int);
+}
+.dax-ps-result[data-tone='ok'] {
+  border-color: color-mix(in srgb, var(--dax-ok) 35%, var(--dax-line));
+}
+.dax-ps-result[data-tone='ok'] .dax-ps-result-ico {
+  background: var(--dax-ok-soft);
+  color: var(--dax-ok);
+}
+.dax-ps-result[data-tone='miss'] {
+  border-color: color-mix(in srgb, var(--dax-hi) 35%, var(--dax-line));
+}
+.dax-ps-result[data-tone='miss'] .dax-ps-result-ico {
+  background: var(--dax-hi-soft);
+  color: var(--dax-hi);
+}
+.dax-ps-result-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.dax-ps-result-text b {
+  font-size: 15.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-ps-result-text span {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--dax-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dax-ps-result-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.dax-ps-qty {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.dax-ps-format {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dax-panel);
+  border: 1px solid var(--dax-line);
+  color: var(--dax-brand);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Photo button or hint */
+.dax-ps-action {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-ps-action > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-ps-action .mantine-Button-root {
+  flex: none;
+}
+
+/* Recent scans: the only part that scrolls */
+.dax-ps-recent {
+  flex: 1 1 0 !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--dax-line);
+  padding-top: 10px;
+}
+.dax-ps-recent h2 {
+  margin: 0 0 4px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dax-muted);
+}
+.dax-ps-recent ol {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dax-ps-recent li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
+  border-top: 1px solid var(--dax-line);
+  font-size: 14px;
+}
+.dax-ps-recent li:first-child {
+  border-top: 0;
+}
+.dax-ps-recent li svg {
+  color: var(--dax-ok);
+}
+.dax-ps-recent li[data-tone='miss'] svg {
+  color: var(--dax-hi);
+}
+.dax-ps-recent .t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dax-ps-recent .f {
+  font-size: 11px;
+  color: var(--dax-muted);
+}
+.dax-ps-recent .q {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dax-ps-empty {
+  margin: 8px 2px;
+  color: var(--dax-muted);
+  font-size: 14px;
+}
+
+/* Not connected: how to pair */
+.dax-ps-pair {
+  flex: 1 1 0 !important;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 4px 0;
+}
+.dax-ps-pair h1 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.dax-ps-pair-error {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--dax-bad-soft);
+  color: var(--dax-bad);
+  font-size: 13.5px;
+}
+.dax-ps-pair ol {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dax-ps-pair li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.dax-ps-pair li > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--dax-int-soft);
+  color: var(--dax-brand);
+  font-weight: 800;
+  font-size: 14px;
+}
+.dax-ps-pair li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 5px;
+}
+.dax-ps-pair li b {
+  font-size: 15px;
+}
+.dax-ps-pair li small {
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-ps-pair em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--dax-ink);
+}
+
+/* Scan with a phone: turn the list into a document */
+.dax-pp-use {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--dax-panel);
+  border: 1px solid var(--dax-line);
+  box-shadow: var(--dax-shadow-card);
+}
+.dax-pp-use-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dax-pp-use-text span {
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-pp-use-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Scan with a phone: ticking lines and per-line menu */
+.dax-pp-line-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dax-pp-line[data-selected] {
+  border-color: var(--dax-brand);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--dax-brand) 22%, transparent),
+    var(--dax-shadow-card);
+}
+.dax-pp-list-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dax-pp-use[data-selected] {
+  border-color: var(--dax-brand);
+  background: color-mix(in srgb, var(--dax-int-soft) 60%, var(--dax-panel));
+}
+
+/* Scanner, fill: the camera takes all the space its parent gives it */
+.dax-scan-fill {
+  height: 100%;
+}
+.dax-scan-fill > .dax-scan-box {
+  aspect-ratio: auto;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* Bundles: a heading row for a set of parts, with its parts indented under it. */
+.dax-bundle-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--dax-ext-soft);
+  border-left: 4px solid var(--dax-ext);
+}
+td.dax-bundle-cell {
+  background: var(--dax-ext-soft);
+  border-left: 4px solid var(--dax-ext);
+}
+.dax-bundle-head .n,
+td.dax-bundle-cell .n {
+  font-weight: 700;
+}
+.dax-bundle-part > td:first-child,
+.dax-bundle-part.dax-row,
+.dax-bundle-part.dax-line {
+  border-left: 4px solid var(--dax-ext-soft);
+  padding-left: 20px;
+}
+.dax-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--dax-line);
+  border-left: 4px solid var(--dax-ext);
+  border-radius: 12px;
+}
+
+/* Stock age: totals per band above the report, the oldest band in the high-light colour. */
+.dax-age-bands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.dax-age-bands .b {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--dax-panel);
+  border: 1px solid var(--dax-line);
+}
+.dax-age-bands .l {
+  font-size: 13px;
+  color: var(--dax-muted);
+}
+.dax-age-bands b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.dax-age-bands .b.old {
+  background: var(--dax-hi-soft);
+  border-color: var(--dax-hi);
+}
+.dax-age-old {
+  color: var(--dax-hi);
+}
+
+/* Serial numbers: small monospace chips that link to the serial. */
+.dax-serials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+.dax-serial {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dax-soft);
+  border: 1px solid var(--dax-line);
+  color: var(--dax-ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+.dax-serial .dax-mono {
+  font-size: 12px;
+}
+.dax-serial:hover {
+  border-color: var(--dax-line-strong);
+}
+.dax-serial.void {
+  text-decoration: line-through;
+  color: var(--dax-muted);
+}
+
+/* Form rows: fields side by side share a bottom edge, so a hint under one
+   label doesn't push its box lower than its neighbour's. */
+.mantine-SimpleGrid-root > .mantine-InputWrapper-root,
+.mantine-Group-root > .mantine-InputWrapper-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+}
+
+/* Error and not-found pages: the animation and the way out, centred on the page. */
+.dax-error {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 220px);
+  padding: 24px 0;
+}
+.dax-error-body {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.dax-error.full {
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+.dax-status-art {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 3;
+}
+.dax-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.dax-error-body h1 {
+  margin: 8px 0 0;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.dax-error-body p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--dax-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.dax-error-body .dax-error-ref {
+  font-size: 13px;
+}
+
+/* Waiting-work count on an action tile */
+.dax-tile {
+  position: relative;
+}
+.dax-tile .count {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dax-tile .count.zero {
+  background: var(--dax-soft);
+  color: var(--dax-muted);
+}
+
+/* Tabs within a page (part page: Overview, Serials, ...) */
+.dax-pagetabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--dax-panel);
+  box-shadow: var(--dax-shadow-card);
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-self: flex-start;
+  max-width: 100%;
+}
+.dax-pagetabs a {
+  flex: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: var(--dax-muted);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dax-pagetabs a:hover {
+  color: var(--dax-ink);
+  background: var(--dax-soft);
+}
+.dax-pagetabs a[aria-current='page'] {
+  background: var(--dax-brand);
+  color: var(--dax-on-ink);
+}
+@media (max-width: 760px) {
+  .dax-pagetabs {
+    align-self: stretch;
+  }
+  .dax-pagetabs a {
+    padding: 10px 14px;
+  }
+}
+
+/* List filters: search, then dropdowns (folded behind "Filters" on phones) */
+.dax-filter-q {
+  flex: 1 1 240px;
+  max-width: 460px;
+}
+.dax-filter-select {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+.dax-filter-more {
+  display: contents;
+}
+.dax-filter-toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dax-filters {
+    flex-wrap: wrap;
+  }
+  .dax-filter-q {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+  .dax-filter-toggle {
+    display: inline-flex;
+  }
+  /* The keyboard's search key submits on phones */
+  .dax-filter-go {
+    display: none;
+  }
+  .dax-filter-more.foldable {
+    display: none;
+  }
+  .dax-filter-more.foldable.open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .dax-filter-more .dax-filter-select {
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* Phones: show the whole list line, two tiles per row, bigger tap targets */
+@media (max-width: 760px) {
+  .dax-list .t,
+  .dax-list .s {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dax-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dax-tile {
+    padding: 14px;
+    border-radius: 18px;
+    gap: 4px;
+  }
+  .dax-tile .badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .dax-tile b {
+    font-size: 15px;
+  }
+  .dax-tile .sub {
+    font-size: 12.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .dax-tile .count {
+    top: 12px;
+    right: 12px;
+    min-width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+}
+@media (pointer: coarse) {
+  .dax-row a.dax-link,
+  .dax-row .dax-row-main > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .dax-row .mantine-Checkbox-input,
+  .mantine-Table-td .mantine-Checkbox-input {
+    --checkbox-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .mantine-PasswordInput-visibilityToggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Key to the tile colours */
+.dax-tile-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-top: 8px;
+}
+.dax-tile-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.dax-tile-key i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px var(--dax-line-strong);
+}
+.dax-tile-key i.orange {
+  background: var(--dax-tint-orange);
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in srgb, var(--dax-hi) 55%, transparent);
+}
+.dax-tile-key i.blue {
+  background: var(--dax-tint-blue);
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in srgb, var(--dax-int) 55%, transparent);
+}
+.dax-tile-key i.gray {
+  background: var(--dax-tint-gray);
+  box-shadow: inset 0 0 0 1.5px var(--dax-line-strong);
+}
+
+/* Tables scroll sideways inside their card instead of squashing.
+   The edge shadows show only while there is more to scroll that way. */
+.dax-table-scroll {
+  --scroll-bg: var(--dax-panel);
+  --scroll-shade: color-mix(in srgb, var(--dax-ink) 14%, transparent);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  max-width: 100%;
+  background:
+    linear-gradient(to right, var(--scroll-bg) 40%, transparent) left / 48px
+      100% no-repeat local,
+    linear-gradient(to left, var(--scroll-bg) 40%, transparent) right / 48px
+      100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shade), transparent)
+      left / 16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shade), transparent)
+      right / 16px 100% no-repeat scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dax-line-strong) transparent;
+}
+.dax-table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.dax-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dax-table-scroll::-webkit-scrollbar-thumb {
+  background: var(--dax-line-strong);
+  border-radius: 999px;
+}
+.dax-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--dax-muted);
+}
+.dax-table-scroll > .mantine-Table-table {
+  min-width: 100%;
+}
+/* Headings, codes and numbers stay on one line, so a narrow card scrolls
+   rather than breaking them over several lines. */
+.dax-table-scroll th,
+.dax-table-scroll .dax-mono {
+  white-space: nowrap;
+}
+@media print {
+  .dax-table-scroll {
+    overflow: visible;
+    background: none;
+  }
+}
