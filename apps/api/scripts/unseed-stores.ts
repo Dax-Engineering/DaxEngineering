@@ -13,7 +13,10 @@
 // off inside this one transaction, as the table owner, and back on before it
 // commits, so nothing outside this script can write past them.
 import { PrismaService } from '@dax/platform-db';
-import { assertLocalDatabase } from './seed-guard';
+import {
+  assertLocalDatabase,
+  SCRIPT_TRANSACTION_TIMEOUT_MS,
+} from './seed-guard';
 import { SEED_USER_IDS } from './stores-seed-data';
 
 type Tx = Parameters<Parameters<PrismaService['$transaction']>[0]>[0];
@@ -333,7 +336,11 @@ async function main() {
     );
   assertLocalDatabase(url);
 
-  const prisma = new PrismaService({ url, applicationName: 'dax-unseed' });
+  const prisma = new PrismaService({
+    url,
+    applicationName: 'dax-unseed',
+    transactionTimeoutMs: SCRIPT_TRANSACTION_TIMEOUT_MS,
+  });
   try {
     const seeded = await prisma.$queryRawUnsafe<{ count: bigint }[]>(
       sqlFor('SELECT count(*) FROM auth."user" WHERE id = ANY($1::uuid[])'),
