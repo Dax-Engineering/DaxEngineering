@@ -45,7 +45,7 @@ jobs:
           fi
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" \
             zricethezav/gitleaks:v8.28.0 \
-            git --redact --no-banner --log-opts="$range" /repo
+            git --redact --no-banner --verbose --log-opts="$range" /repo
 
       - uses: nrwl/nx-set-shas@v4
 
